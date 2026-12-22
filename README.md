@@ -18,6 +18,7 @@ Tu décris une idée à ton IA et elle fonce : elle code ou planifie avant d'avo
 - [souffleur](skills/souffleur/SKILL.md) : transforme ta demande de code en prompt solide, à partir de la bibliothèque officielle de prompts Claude Code et de ses six patterns.
 - [anti-par-coeur](skills/anti-par-coeur/SKILL.md) : ton IA code l'objectif derrière ton exemple, au lieu de coder l'exemple.
 - [anti-parano](skills/anti-parano/SKILL.md) : pas de garde-fou sans échec réel, une seule confirmation pour ce qui ne s'annule pas, aucune erreur cachée.
+- [anti-rustine](skills/anti-rustine/SKILL.md) : à la troisième correction pour le même objectif, ton IA arrête de rustiner, trace un essai réel et remet l'architecture en question.
 - [anti-blabla](skills/anti-blabla/SKILL.md) : retire les tics d'écriture IA d'un texte.
 
 ### Installer
@@ -88,6 +89,7 @@ You describe an idea and your AI charges ahead: it codes or plans before it unde
 - [souffleur](skills/souffleur/SKILL.md) ("prompter"): turns a coding request into a strong agent prompt, using Anthropic's Claude Code prompt library and its six patterns.
 - [anti-par-coeur](skills/anti-par-coeur/SKILL.md) ("no rote learning"): your AI codes the goal behind your example instead of the example.
 - [anti-parano](skills/anti-parano/SKILL.md) ("no paranoia"): no guard without a real failure, one confirmation for what cannot be undone, no hidden errors.
+- [anti-rustine](skills/anti-rustine/SKILL.md) ("no patching"): at the third fix toward the same goal, your AI stops patching, traces a real run, and questions the architecture.
 - [anti-blabla](skills/anti-blabla/SKILL.md) ("no fluff"): removes AI writing patterns from prose.
 
 ### Install
