@@ -33,11 +33,22 @@ The model already understood "press that button", "go ahead, confirm", and "the 
 | Parsing a fixed format: date, email address, ID, path | The code, regex welcome |
 | Whether an action needs a confirmation | The code, in one place |
 
-**When the product has a model in it**, the user's message goes to the model and nowhere else. Give the model tools with clear descriptions and the state it needs to choose. The rule is easy to verify: no code outside the model call compares the user's message to text. Two exceptions hold: commands with an explicit syntax (`/new`, a menu entry), and a stop control, which has to work even when the model does not.
+**When the product has a model in it**, no deterministic code interprets the intent of a natural-language message in the model's place. Code may carry the message, store it, check its size and attachments, and prevent duplicates. Give the model the state it needs and let it choose among its tools. To test the rule, reword the same request: if the code takes a different path before the model has read it, the code is interpreting. Two exceptions hold: commands with an explicit syntax (`/new`, a menu entry), and a stop control, which has to work even when the model does not.
 
 **When the product has no model**, the same trap shows up as a hardcoded sample: the file name from the screenshot, the column order of the one CSV you were shown, a price copied from the conversation. Read these from the input. If the goal requires understanding free text, tell the user it needs a model instead of imitating one with keywords.
 
 **General does not mean configurable.** Cover the variations of what the user asked for. Do not add options, plugin systems, or features for requests nobody made.
+
+## Tell the model what its tools can do
+
+To the model, a capability nobody described does not exist. An agent can understand a request perfectly and still fail because a description left something out.
+
+Each tool says what it does, what it works on, its limits, what it returns on failure, and when to prefer it over a neighboring tool.
+
+- **Describe what the tool really does.** A description that promises too much sends the agent into actions that cannot succeed.
+- **Do not list trigger phrases.** "Use this when the user says 'click here'" is the same hardcoding, moved into the description.
+
+To check, ask the model what it can do from the descriptions alone, then compare with what the tools really do. Fix every gap.
 
 ## When a new case fails
 

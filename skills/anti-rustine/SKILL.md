@@ -33,7 +33,7 @@ Run each scenario for real. At each step, record what the system perceived, what
 
 | Origin | Sign |
 | --- | --- |
-| Perception | The needed information never reached the decision |
+| Perception | The needed information never reached the decision, including what the tools can do |
 | Decision | The information was there and the choice was wrong |
 | Our code | The choice was right, and a layer blocked, changed, or lost it |
 | Environment | The action went out and the application or system did not react |
@@ -44,7 +44,7 @@ If you cannot run the scenario, say so, give the user the exact command or steps
 
 ## 3. List the layers
 
-List everything between the intent and its effect: checks, targeting, tracking, retries, workarounds. Git history often says why each one was added. For each layer, write the real failure it prevents, the failure it causes in the trace, and the other layer that does the same job or contradicts it. Then give a verdict: keep, merge, or remove.
+List everything between the intent and its effect: checks, targeting, tracking, retries, workarounds. Git history often says why each one was added. For each layer, write the failure or demonstrated risk it covers, the failure it causes in the trace, and the other layer that does the same job or contradicts it. Then give a verdict: keep, merge, or remove.
 
 - For layers that block or check, call the Skill tool with "anti-parano".
 - For layers that interpret the user's words, call the Skill tool with "anti-par-coeur".
@@ -66,7 +66,7 @@ Give the user one recommendation, its cost, and what would be lost. Wait for the
 ## 5. Apply it
 
 - Make one change at a time and rerun the scenarios after each.
-- The number of layers should go down. If you add one, name the traced failure that justifies it.
+- The number of layers should go down. If you add one, name the traced failure or demonstrated risk that justifies it.
 - If the scenarios still fail after the change, return to step 2 with the new trace. Do not add a fix on top.
 
 ## Say how far it is proven
