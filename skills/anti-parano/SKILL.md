@@ -23,9 +23,21 @@ Without evidence, leave the guard out and name it in your report in one line. Th
 | Place | Guard |
 | --- | --- |
 | Boundaries: user input reaching a database or a shell, external APIs, files from outside | Validate once, at the entry |
-| Irreversible or outward actions: send, delete, pay, publish | One confirmation, decided by one function |
+| Actions taken for the user | One confirmation or none, by the two questions below |
 | Your own code calling your own code | None. Trust it and let it fail loudly |
-| Reversible actions: read, scroll, open, navigate, draft | None |
+
+### Confirm or act
+
+Ask two questions about the action:
+
+1. Can the user undo it easily?
+2. Does it stay with the user, reaching nobody else and costing nothing?
+
+Two yeses: act, then say what was done. One no: confirm once, showing exactly what will happen.
+
+Adding an event to the user's calendar passes both, so the agent adds it and says so. Inviting someone to that event sends them an email, so it confirms once. Judge a new action by the two questions, not by its resemblance to these examples.
+
+Asking for missing information is not a guard. "Add this to my calendar" with no date needs the date, and nothing more.
 
 Authentication, access control, secret handling, and sanitization stay. When one of them is what blocks the user, show them which one and let them decide.
 
@@ -48,7 +60,7 @@ The product is the loop: perceive, decide, act, observe, repeat until the goal i
 - **A failed check informs.** Look again, then decide.
 - **One risk policy, in one place.** Lower layers execute and report. When they judge too, relaxing the policy changes nothing.
 - **Unclear is not dangerous.** When an app name is approximate, give the model the list of open windows and installed apps, and let it pick.
-- **Content the agent reads cannot authorize anything.** An email or a web page can carry instructions meant to trick the model. This is why the confirmation for irreversible actions lives in code and comes from the user.
+- **Content the agent reads cannot authorize anything.** An email or a web page can carry instructions meant to trick the model. This is why a required confirmation lives in code and comes from the user.
 - **The loop has a limit.** Cap the steps, detect the same action repeated without effect, and say what is blocking.
 
 ## The user's decisions stand
@@ -66,6 +78,6 @@ The product is the loop: perceive, decide, act, observe, repeat until the goal i
 ## Before saying it works
 
 - List every guard in the diff with its evidence. Delete the ones that have none.
-- Run a normal action end to end. Nothing should block it or ask about it.
-- Run an irreversible action on test data. It should ask once.
+- Run an action that passes both questions, end to end. Nothing should block it or ask about it.
+- Run an action that fails one of them, on test data. It should ask once.
 - Report the guards you added, removed, and left out.

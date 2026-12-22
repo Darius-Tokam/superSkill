@@ -31,7 +31,7 @@ The model already understood "press that button", "go ahead, confirm", and "the 
 | What the user means, which target, what to do next | The model |
 | Performing the action, reading the state, reporting the result | The code |
 | Parsing a fixed format: date, email address, ID, path | The code, regex welcome |
-| Whether an irreversible action needs a confirmation | The code, in one place |
+| Whether an action needs a confirmation | The code, in one place |
 
 **When the product has a model in it**, the user's message goes to the model and nowhere else. Give the model tools with clear descriptions and the state it needs to choose. The rule is easy to verify: no code outside the model call compares the user's message to text. Two exceptions hold: commands with an explicit syntax (`/new`, a menu entry), and a stop control, which has to work even when the model does not.
 
