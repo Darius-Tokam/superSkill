@@ -16,6 +16,8 @@ Tu décris une idée à ton IA et elle fonce : elle code ou planifie avant d'avo
 
 - [interrogatoire](skills/interrogatoire/SKILL.md) : la méthode. Des rounds de questions à choix via l'outil de questions de ton agent, en texte quand il n'en a pas.
 - [souffleur](skills/souffleur/SKILL.md) : transforme ta demande de code en prompt solide, à partir de la bibliothèque officielle de prompts Claude Code et de ses six patterns.
+- [anti-par-coeur](skills/anti-par-coeur/SKILL.md) : ton IA code l'objectif derrière ton exemple, au lieu de coder l'exemple.
+- [anti-parano](skills/anti-parano/SKILL.md) : pas de garde-fou sans échec réel, une seule confirmation pour ce qui ne s'annule pas, aucune erreur cachée.
 - [anti-blabla](skills/anti-blabla/SKILL.md) : retire les tics d'écriture IA d'un texte.
 
 ### Installer
@@ -66,6 +68,7 @@ Pour mettre à jour : `npx skills@latest update`.
 - cuisine-moi et interrogatoire adaptent grill-me et grilling de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). Changements : noms en français, menus de questions natifs de chaque agent, plafond de questions par round, version texte de secours, écriture anti-blabla.
 - anti-blabla est stop-slop de [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) (MIT, Hardik Pandya). Changements : le nom, et un em-dash retiré d'un exemple pour respecter la règle 6 du skill.
 - souffleur s'appuie sur la [bibliothèque de prompts Claude Code](https://code.claude.com/docs/en/prompt-library) d'Anthropic. Le skill en paraphrase la structure et renvoie à la page pour le texte exact des prompts.
+- anti-parano reprend une idée de [ParanoiaEval](https://arxiv.org/abs/2610.08662) : ne traiter que le risque que les preuves établissent.
 
 Licence : [MIT](LICENSE).
 
@@ -83,6 +86,8 @@ You describe an idea and your AI charges ahead: it codes or plans before it unde
 
 - [interrogatoire](skills/interrogatoire/SKILL.md) ("interrogation"): the interview method. Rounds of multiple-choice questions through your agent's question tool, plain text when it has none.
 - [souffleur](skills/souffleur/SKILL.md) ("prompter"): turns a coding request into a strong agent prompt, using Anthropic's Claude Code prompt library and its six patterns.
+- [anti-par-coeur](skills/anti-par-coeur/SKILL.md) ("no rote learning"): your AI codes the goal behind your example instead of the example.
+- [anti-parano](skills/anti-parano/SKILL.md) ("no paranoia"): no guard without a real failure, one confirmation for what cannot be undone, no hidden errors.
 - [anti-blabla](skills/anti-blabla/SKILL.md) ("no fluff"): removes AI writing patterns from prose.
 
 ### Install
@@ -133,5 +138,6 @@ To update: `npx skills@latest update`.
 - cuisine-moi and interrogatoire adapt grill-me and grilling from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT, Matt Pocock). Changes: French names, each agent's native question menus, a per-round question cap, a plain-text fallback, anti-blabla writing.
 - anti-blabla is stop-slop from [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) (MIT, Hardik Pandya). Changes: the name, and an em-dash removed from an example to follow the skill's own rule 6.
 - souffleur builds on Anthropic's [Claude Code prompt library](https://code.claude.com/docs/en/prompt-library). The skill paraphrases its structure and points to the page for the exact prompt text.
+- anti-parano borrows an idea from [ParanoiaEval](https://arxiv.org/abs/2610.08662): treat only the risk that evidence establishes.
 
 License: [MIT](LICENSE).

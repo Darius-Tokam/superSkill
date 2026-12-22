@@ -1,7 +1,7 @@
 {
   "name": "superskill",
-  "version": "0.3.0",
-  "description": "Agent skills that make your AI interview you before it builds: interview rounds as multiple-choice menus, coding prompts shaped from Anthropic's Claude Code prompt library, plus anti-blabla writing.",
+  "version": "0.4.0",
+  "description": "Agent skills that make your AI interview you before it builds: interview rounds as multiple-choice menus, coding prompts shaped from Anthropic's Claude Code prompt library, code built for the goal instead of the example, guards kept to real risks, plus anti-blabla writing.",
   "author": {
     "name": "Darius Tokam",
     "url": "https://tokamdarius.ca"
@@ -14,12 +14,15 @@
     "interview",
     "planning",
     "prompts",
+    "coding",
     "writing"
   ],
   "skills": [
     "./skills/cuisine-moi",
     "./skills/interrogatoire",
     "./skills/souffleur",
+    "./skills/anti-par-coeur",
+    "./skills/anti-parano",
     "./skills/anti-blabla"
   ]
 }
