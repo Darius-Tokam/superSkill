@@ -7,7 +7,7 @@ description: Stop stacking fixes and question the architecture. Use it at the th
 
 A computer-control agent once had 853 passing tests, close to 100 rounds of fixes behind it, and could not scroll an inbox. Each fix was reasonable. The pile was the problem.
 
-Nobody saw it coming because each bug looked new: a button, then a lost window, then a refused click. So **count corrections per user goal, not per bug.** "It manages my email" had failed dozens of times.
+Nobody saw it coming because each bug looked new: a button, then a lost window, then a refused click. So **count corrections per user goal, not per bug.** Counted under one goal, "it manages my email", those three bugs are already the signal to stop.
 
 ## When to stop fixing
 
